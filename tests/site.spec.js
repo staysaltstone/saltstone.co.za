@@ -21,7 +21,7 @@ for (const width of [390, 768, 1440]) {
     for (const image of await page.locator('main img').all()) { await image.scrollIntoViewIfNeeded(); await expect.poll(() => image.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true); }
     await page.locator('.gallery-photo').first().click();
     await expect(page.locator('#photo-viewer')).toBeVisible();
-    await expect(page.locator('#photo-caption')).toHaveText('The pool courtyard');
+    await expect(page.locator('#photo-caption')).toHaveText('Pool courtyard wide');
     await page.keyboard.press('Escape');
     await expect(page.locator('#photo-viewer')).not.toBeVisible();
     expect(errors).toEqual([]);
@@ -30,4 +30,29 @@ for (const width of [390, 768, 1440]) {
     await page.screenshot({ path: `/tmp/saltstone-${width}.png`, fullPage: true });
     await page.close();
   });
+}
+
+test('gallery filters by room and loads more photos', async ({ page }) => {
+ await page.goto('http://127.0.0.1:3000');
+ await expect(page.locator('.gallery-photo')).toHaveCount(12);
+ await page.getByRole('button',{name:'Show more photos'}).click();
+ await expect(page.locator('.gallery-photo')).toHaveCount(24);
+ await page.getByRole('button',{name:'Bedrooms',exact:true}).click();
+ await page.getByRole('button',{name:'Bedroom 4',exact:true}).click();
+ await expect(page.locator('.gallery-photo')).toHaveCount(1);
+ await expect(page.locator('.gallery-grid')).toContainText('Bedroom 04 two beds and balcony');
+ await page.locator('.gallery-photo').click();
+ await expect(page.locator('#photo-viewer img')).toHaveAttribute('src',/bedrooms\/04/);
+ await page.getByRole('button',{name:'Close photo',exact:true}).click();
+ await expect(page.locator('#photo-viewer')).not.toBeVisible();
+});
+for (const route of ['guests.html','things-to-do.html','restaurants.html']) {
+ test(`guest page ${route} works on mobile`,async({browser})=>{
+  const page=await browser.newPage({viewport:{width:390,height:844}});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  const response=await page.goto('http://127.0.0.1:3000/'+route);expect(response.status()).toBe(200);
+  await expect(page.locator('h1')).toBeVisible();
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
+  for(const href of await page.locator('a[href^="/"]').evaluateAll(a=>a.map(x=>x.getAttribute('href')))) {const r=await page.request.get('http://127.0.0.1:3000'+href.split('#')[0]);expect(r.ok()).toBe(true);}
+  expect(errors).toEqual([]);await page.screenshot({path:'/tmp/'+route+'.png',fullPage:true});await page.close();
+ });
 }

@@ -1,0 +1,642 @@
+[
+  {
+    "src": "/images/villa/arrival-exterior/aerial-villa-exterior.webp",
+    "thumb": "/images/villa/thumbs/aerial-villa-exterior.webp",
+    "category": "arrival-exterior",
+    "alt": "Aerial villa exterior",
+    "width": 2000,
+    "height": 1429
+  },
+  {
+    "src": "/images/villa/arrival-exterior/entrance-driveway-and-garages.webp",
+    "thumb": "/images/villa/thumbs/entrance-driveway-and-garages.webp",
+    "category": "arrival-exterior",
+    "alt": "Entrance driveway and garages",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/arrival-exterior/entrance-foyer.webp",
+    "thumb": "/images/villa/thumbs/entrance-foyer.webp",
+    "category": "arrival-exterior",
+    "alt": "Entrance foyer",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/arrival-exterior/villa-exterior-balconies-at-sunset.webp",
+    "thumb": "/images/villa/thumbs/villa-exterior-balconies-at-sunset.webp",
+    "category": "arrival-exterior",
+    "alt": "Villa exterior balconies at sunset",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/01/bathroom-01-bath-detail.webp",
+    "thumb": "/images/villa/thumbs/bathroom-01-bath-detail.webp",
+    "category": "bathrooms/01",
+    "alt": "Bathroom 01 bath detail",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/01/bathroom-01-double-vanity-and-shower.webp",
+    "thumb": "/images/villa/thumbs/bathroom-01-double-vanity-and-shower.webp",
+    "category": "bathrooms/01",
+    "alt": "Bathroom 01 double vanity and shower",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/02/bathroom-02-bath-and-double-vanity.webp",
+    "thumb": "/images/villa/thumbs/bathroom-02-bath-and-double-vanity.webp",
+    "category": "bathrooms/02",
+    "alt": "Bathroom 02 bath and double vanity",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/02/bathroom-02-bath-and-glass-shower.webp",
+    "thumb": "/images/villa/thumbs/bathroom-02-bath-and-glass-shower.webp",
+    "category": "bathrooms/02",
+    "alt": "Bathroom 02 bath and glass shower",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/02/bathroom-02-shower-and-window.webp",
+    "thumb": "/images/villa/thumbs/bathroom-02-shower-and-window.webp",
+    "category": "bathrooms/02",
+    "alt": "Bathroom 02 shower and window",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/03/bathroom-03-freestanding-bath-and-vanity.webp",
+    "thumb": "/images/villa/thumbs/bathroom-03-freestanding-bath-and-vanity.webp",
+    "category": "bathrooms/03",
+    "alt": "Bathroom 03 freestanding bath and vanity",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/04/bathroom-04-bath-and-vanity.webp",
+    "thumb": "/images/villa/thumbs/bathroom-04-bath-and-vanity.webp",
+    "category": "bathrooms/04",
+    "alt": "Bathroom 04 bath and vanity",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bathrooms/05/downstairs-bathroom-05-shower.webp",
+    "thumb": "/images/villa/thumbs/downstairs-bathroom-05-shower.webp",
+    "category": "bathrooms/05",
+    "alt": "Downstairs bathroom 05 shower",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/01/bedroom-01-bed-and-sofa.webp",
+    "thumb": "/images/villa/thumbs/bedroom-01-bed-and-sofa.webp",
+    "category": "bedrooms/01",
+    "alt": "Bedroom 01 bed and sofa",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/01/bedroom-01-bed-and-windows.webp",
+    "thumb": "/images/villa/thumbs/bedroom-01-bed-and-windows.webp",
+    "category": "bedrooms/01",
+    "alt": "Bedroom 01 bed and windows",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/01/bedroom-01-rooftop-balcony.webp",
+    "thumb": "/images/villa/thumbs/bedroom-01-rooftop-balcony.webp",
+    "category": "bedrooms/01",
+    "alt": "Bedroom 01 rooftop balcony",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/01/bedroom-01-side-view.webp",
+    "thumb": "/images/villa/thumbs/bedroom-01-side-view.webp",
+    "category": "bedrooms/01",
+    "alt": "Bedroom 01 side view",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/01/bedroom-01-sofa-and-wardrobes.webp",
+    "thumb": "/images/villa/thumbs/bedroom-01-sofa-and-wardrobes.webp",
+    "category": "bedrooms/01",
+    "alt": "Bedroom 01 sofa and wardrobes",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/01/bedroom-01-staircase.webp",
+    "thumb": "/images/villa/thumbs/bedroom-01-staircase.webp",
+    "category": "bedrooms/01",
+    "alt": "Bedroom 01 staircase",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/02/bedroom-02-bed-and-balcony.webp",
+    "thumb": "/images/villa/thumbs/bedroom-02-bed-and-balcony.webp",
+    "category": "bedrooms/02",
+    "alt": "Bedroom 02 bed and balcony",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/02/bedroom-02-bed-and-sofa.webp",
+    "thumb": "/images/villa/thumbs/bedroom-02-bed-and-sofa.webp",
+    "category": "bedrooms/02",
+    "alt": "Bedroom 02 bed and sofa",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/02/bedroom-02-bed-and-window-seating.webp",
+    "thumb": "/images/villa/thumbs/bedroom-02-bed-and-window-seating.webp",
+    "category": "bedrooms/02",
+    "alt": "Bedroom 02 bed and window seating",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/02/bedroom-02-dresser.webp",
+    "thumb": "/images/villa/thumbs/bedroom-02-dresser.webp",
+    "category": "bedrooms/02",
+    "alt": "Bedroom 02 dresser",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/02/bedroom-02-forest-balcony.webp",
+    "thumb": "/images/villa/thumbs/bedroom-02-forest-balcony.webp",
+    "category": "bedrooms/02",
+    "alt": "Bedroom 02 forest balcony",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/03/bedroom-03-balcony-doors.webp",
+    "thumb": "/images/villa/thumbs/bedroom-03-balcony-doors.webp",
+    "category": "bedrooms/03",
+    "alt": "Bedroom 03 balcony doors",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/03/bedroom-03-balcony-ocean-view.webp",
+    "thumb": "/images/villa/thumbs/bedroom-03-balcony-ocean-view.webp",
+    "category": "bedrooms/03",
+    "alt": "Bedroom 03 balcony ocean view",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/03/bedroom-03-bed-and-wardrobes.webp",
+    "thumb": "/images/villa/thumbs/bedroom-03-bed-and-wardrobes.webp",
+    "category": "bedrooms/03",
+    "alt": "Bedroom 03 bed and wardrobes",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/04/bedroom-04-two-beds-and-balcony.webp",
+    "thumb": "/images/villa/thumbs/bedroom-04-two-beds-and-balcony.webp",
+    "category": "bedrooms/04",
+    "alt": "Bedroom 04 two beds and balcony",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/05/bedroom-05-bed-and-sitting-area.webp",
+    "thumb": "/images/villa/thumbs/bedroom-05-bed-and-sitting-area.webp",
+    "category": "bedrooms/05",
+    "alt": "Bedroom 05 bed and sitting area",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/05/bedroom-05-dressing-table.webp",
+    "thumb": "/images/villa/thumbs/bedroom-05-dressing-table.webp",
+    "category": "bedrooms/05",
+    "alt": "Bedroom 05 dressing table",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/05/bedroom-05-from-doorway.webp",
+    "thumb": "/images/villa/thumbs/bedroom-05-from-doorway.webp",
+    "category": "bedrooms/05",
+    "alt": "Bedroom 05 from doorway",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/05/bedroom-05-headboard-detail.webp",
+    "thumb": "/images/villa/thumbs/bedroom-05-headboard-detail.webp",
+    "category": "bedrooms/05",
+    "alt": "Bedroom 05 headboard detail",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/05/bedroom-05-sitting-area.webp",
+    "thumb": "/images/villa/thumbs/bedroom-05-sitting-area.webp",
+    "category": "bedrooms/05",
+    "alt": "Bedroom 05 sitting area",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/05/bedroom-05-wide.webp",
+    "thumb": "/images/villa/thumbs/bedroom-05-wide.webp",
+    "category": "bedrooms/05",
+    "alt": "Bedroom 05 wide",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/bedrooms/05/guest-bedroom-05-mirror-and-bench.webp",
+    "thumb": "/images/villa/thumbs/guest-bedroom-05-mirror-and-bench.webp",
+    "category": "bedrooms/05",
+    "alt": "Guest bedroom 05 mirror and bench",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/games-room/games-room-table-tennis.webp",
+    "thumb": "/images/villa/thumbs/games-room-table-tennis.webp",
+    "category": "games-room",
+    "alt": "Games room table tennis",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/kitchen-dining/downstairs-kitchenette-cafe-table.webp",
+    "thumb": "/images/villa/thumbs/downstairs-kitchenette-cafe-table.webp",
+    "category": "kitchen-dining",
+    "alt": "Downstairs kitchenette cafe table",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/kitchen-dining/downstairs-kitchenette-wide.webp",
+    "thumb": "/images/villa/thumbs/downstairs-kitchenette-wide.webp",
+    "category": "kitchen-dining",
+    "alt": "Downstairs kitchenette wide",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/kitchen-dining/main-dining-room-evening.webp",
+    "thumb": "/images/villa/thumbs/main-dining-room-evening.webp",
+    "category": "kitchen-dining",
+    "alt": "Main dining room evening",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/kitchen-dining/main-dining-room-toward-kitchen.webp",
+    "thumb": "/images/villa/thumbs/main-dining-room-toward-kitchen.webp",
+    "category": "kitchen-dining",
+    "alt": "Main dining room toward kitchen",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/kitchen-dining/main-dining-room-window-side.webp",
+    "thumb": "/images/villa/thumbs/main-dining-room-window-side.webp",
+    "category": "kitchen-dining",
+    "alt": "Main dining room window side",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/kitchen-dining/main-kitchen-toward-dining.webp",
+    "thumb": "/images/villa/thumbs/main-kitchen-toward-dining.webp",
+    "category": "kitchen-dining",
+    "alt": "Main kitchen toward dining",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/kitchen-dining/main-kitchen-toward-upstairs-lounge.webp",
+    "thumb": "/images/villa/thumbs/main-kitchen-toward-upstairs-lounge.webp",
+    "category": "kitchen-dining",
+    "alt": "Main kitchen toward upstairs lounge",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/downstairs-tv-lounge.webp",
+    "thumb": "/images/villa/thumbs/downstairs-tv-lounge.webp",
+    "category": "living-spaces",
+    "alt": "Downstairs tv lounge",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/main-staircase-lower-landing.webp",
+    "thumb": "/images/villa/thumbs/main-staircase-lower-landing.webp",
+    "category": "living-spaces",
+    "alt": "Main staircase lower landing",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/main-staircase-upper-landing.webp",
+    "thumb": "/images/villa/thumbs/main-staircase-upper-landing.webp",
+    "category": "living-spaces",
+    "alt": "Main staircase upper landing",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/stair-landing-lounge-02-from-stairs.webp",
+    "thumb": "/images/villa/thumbs/stair-landing-lounge-02-from-stairs.webp",
+    "category": "living-spaces",
+    "alt": "Stair landing lounge 02 from stairs",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/stair-landing-lounge-02-sectional.webp",
+    "thumb": "/images/villa/thumbs/stair-landing-lounge-02-sectional.webp",
+    "category": "living-spaces",
+    "alt": "Stair landing lounge 02 sectional",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/stair-landing-lounge-02-wide.webp",
+    "thumb": "/images/villa/thumbs/stair-landing-lounge-02-wide.webp",
+    "category": "living-spaces",
+    "alt": "Stair landing lounge 02 wide",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/upstairs-lounge-armchair-detail.webp",
+    "thumb": "/images/villa/thumbs/upstairs-lounge-armchair-detail.webp",
+    "category": "living-spaces",
+    "alt": "Upstairs lounge armchair detail",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/upstairs-lounge-coffee-table.webp",
+    "thumb": "/images/villa/thumbs/upstairs-lounge-coffee-table.webp",
+    "category": "living-spaces",
+    "alt": "Upstairs lounge coffee table",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/upstairs-lounge-from-entry.webp",
+    "thumb": "/images/villa/thumbs/upstairs-lounge-from-entry.webp",
+    "category": "living-spaces",
+    "alt": "Upstairs lounge from entry",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/upstairs-lounge-sofa-detail.webp",
+    "thumb": "/images/villa/thumbs/upstairs-lounge-sofa-detail.webp",
+    "category": "living-spaces",
+    "alt": "Upstairs lounge sofa detail",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/living-spaces/upstairs-lounge-wide.webp",
+    "thumb": "/images/villa/thumbs/upstairs-lounge-wide.webp",
+    "category": "living-spaces",
+    "alt": "Upstairs lounge wide",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/covered-garden-veranda-seating-05.webp",
+    "thumb": "/images/villa/thumbs/covered-garden-veranda-seating-05.webp",
+    "category": "outdoors-views",
+    "alt": "Covered garden veranda seating 05",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/covered-ocean-terrace-along-balcony-01.webp",
+    "thumb": "/images/villa/thumbs/covered-ocean-terrace-along-balcony-01.webp",
+    "category": "outdoors-views",
+    "alt": "Covered ocean terrace along balcony 01",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/covered-ocean-terrace-at-sunset-01.webp",
+    "thumb": "/images/villa/thumbs/covered-ocean-terrace-at-sunset-01.webp",
+    "category": "outdoors-views",
+    "alt": "Covered ocean terrace at sunset 01",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/covered-ocean-terrace-framed-view-01.webp",
+    "thumb": "/images/villa/thumbs/covered-ocean-terrace-framed-view-01.webp",
+    "category": "outdoors-views",
+    "alt": "Covered ocean terrace framed view 01",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/covered-ocean-terrace-seating-02.webp",
+    "thumb": "/images/villa/thumbs/covered-ocean-terrace-seating-02.webp",
+    "category": "outdoors-views",
+    "alt": "Covered ocean terrace seating 02",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/covered-ocean-terrace-side-view-01.webp",
+    "thumb": "/images/villa/thumbs/covered-ocean-terrace-side-view-01.webp",
+    "category": "outdoors-views",
+    "alt": "Covered ocean terrace side view 01",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/covered-ocean-terrace-wide-02.webp",
+    "thumb": "/images/villa/thumbs/covered-ocean-terrace-wide-02.webp",
+    "category": "outdoors-views",
+    "alt": "Covered ocean terrace wide 02",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/forest-deck-covered-seating.webp",
+    "thumb": "/images/villa/thumbs/forest-deck-covered-seating.webp",
+    "category": "outdoors-views",
+    "alt": "Forest deck covered seating",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/forest-deck-seating-from-above.webp",
+    "thumb": "/images/villa/thumbs/forest-deck-seating-from-above.webp",
+    "category": "outdoors-views",
+    "alt": "Forest deck seating from above",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/forest-deck-sunbed-at-sunset.webp",
+    "thumb": "/images/villa/thumbs/forest-deck-sunbed-at-sunset.webp",
+    "category": "outdoors-views",
+    "alt": "Forest deck sunbed at sunset",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/garden-steps-to-pond.webp",
+    "thumb": "/images/villa/thumbs/garden-steps-to-pond.webp",
+    "category": "outdoors-views",
+    "alt": "Garden steps to pond",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/ocean-and-coastal-forest-at-dusk.webp",
+    "thumb": "/images/villa/thumbs/ocean-and-coastal-forest-at-dusk.webp",
+    "category": "outdoors-views",
+    "alt": "Ocean and coastal forest at dusk",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/ocean-and-coastal-forest-panorama.webp",
+    "thumb": "/images/villa/thumbs/ocean-and-coastal-forest-panorama.webp",
+    "category": "outdoors-views",
+    "alt": "Ocean and coastal forest panorama",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/ocean-view-terrace-at-dusk-01.webp",
+    "thumb": "/images/villa/thumbs/ocean-view-terrace-at-dusk-01.webp",
+    "category": "outdoors-views",
+    "alt": "Ocean view terrace at dusk 01",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/ocean-view-terrace-railing-01.webp",
+    "thumb": "/images/villa/thumbs/ocean-view-terrace-railing-01.webp",
+    "category": "outdoors-views",
+    "alt": "Ocean view terrace railing 01",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/ocean-view-terrace-seating-01.webp",
+    "thumb": "/images/villa/thumbs/ocean-view-terrace-seating-01.webp",
+    "category": "outdoors-views",
+    "alt": "Ocean view terrace seating 01",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/ocean-view-terrace-sofa-02.webp",
+    "thumb": "/images/villa/thumbs/ocean-view-terrace-sofa-02.webp",
+    "category": "outdoors-views",
+    "alt": "Ocean view terrace sofa 02",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/pond-at-sunset.webp",
+    "thumb": "/images/villa/thumbs/pond-at-sunset.webp",
+    "category": "outdoors-views",
+    "alt": "Pond at sunset",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/outdoors-views/villa-exterior-balcony-closeup.webp",
+    "thumb": "/images/villa/thumbs/villa-exterior-balcony-closeup.webp",
+    "category": "outdoors-views",
+    "alt": "Villa exterior balcony closeup",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/covered-poolside-lounge.webp",
+    "thumb": "/images/villa/thumbs/covered-poolside-lounge.webp",
+    "category": "pool-courtyard",
+    "alt": "Covered poolside lounge",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/pool-courtyard-at-sunset.webp",
+    "thumb": "/images/villa/thumbs/pool-courtyard-at-sunset.webp",
+    "category": "pool-courtyard",
+    "alt": "Pool courtyard at sunset",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/pool-courtyard-from-covered-lounge.webp",
+    "thumb": "/images/villa/thumbs/pool-courtyard-from-covered-lounge.webp",
+    "category": "pool-courtyard",
+    "alt": "Pool courtyard from covered lounge",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/pool-courtyard-front.webp",
+    "thumb": "/images/villa/thumbs/pool-courtyard-front.webp",
+    "category": "pool-courtyard",
+    "alt": "Pool courtyard front",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/pool-courtyard-wide.webp",
+    "thumb": "/images/villa/thumbs/pool-courtyard-wide.webp",
+    "category": "pool-courtyard",
+    "alt": "Pool courtyard wide",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/poolside-console-detail.webp",
+    "thumb": "/images/villa/thumbs/poolside-console-detail.webp",
+    "category": "pool-courtyard",
+    "alt": "Poolside console detail",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/poolside-dining-wide.webp",
+    "thumb": "/images/villa/thumbs/poolside-dining-wide.webp",
+    "category": "pool-courtyard",
+    "alt": "Poolside dining wide",
+    "width": 2000,
+    "height": 1333
+  },
+  {
+    "src": "/images/villa/pool-courtyard/poolside-sun-loungers.webp",
+    "thumb": "/images/villa/thumbs/poolside-sun-loungers.webp",
+    "category": "pool-courtyard",
+    "alt": "Poolside sun loungers",
+    "width": 2000,
+    "height": 1333
+  }
+]
