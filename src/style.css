@@ -247,120 +247,38 @@ html {
   display: none;
 }
 
-/* Alternate homepage intros share the same restrained content and photo. */
 .hero {
-  display: grid;
-  grid-template-areas: "title" "photo" "meta";
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(12px, 2.5vw, 22px);
-  padding: clamp(25px, 4vw, 54px) 5% 0;
+  padding: clamp(26px, 4vw, 58px) 5% 0;
 }
 
 .hero h1 {
-  grid-area: title;
   margin: 0;
-  max-width: 13ch;
-  font-size: clamp(40px, 10vw, 68px);
-  line-height: 1.02;
+  font-size: clamp(42px, 7.25vw, 102px);
+  line-height: 1;
 }
 
-.hero-meta {
-  grid-area: meta;
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 14px;
-  margin: 0;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: .09em;
-}
-
-.hero-coordinates {
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.hero-description {
+  margin: 14px 0 clamp(18px, 2.6vw, 32px);
+  font-size: clamp(14px, 1.2vw, 17px);
+  line-height: 1.55;
 }
 
 .hero-photo {
-  grid-area: photo;
-  height: clamp(235px, 76vw, 420px);
+  height: clamp(235px, 75vw, 415px);
   background: var(--sand);
 }
 
 .hero-photo img {
-  object-position: 48% 65%;
-}
-
-[data-intro="photo"] .hero {
-  grid-template-areas: "photo" "title" "meta";
-  padding-top: 0;
-}
-
-[data-intro="photo"] .hero-photo {
-  margin-inline: -5.5556%;
-}
-
-[data-intro="compact"] .hero {
-  grid-template-areas: "title" "meta" "photo";
-  gap: 10px;
-}
-
-[data-intro="compact"] .hero h1 {
-  font-size: clamp(36px, 8.5vw, 60px);
-}
-
-[data-intro="compact"] .hero-photo {
-  height: clamp(215px, 66vw, 380px);
+  object-position: 45% 72%;
 }
 
 @media (min-width: 850px) {
-  .hero {
-    grid-template-areas: "title photo" "meta photo";
-    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
-    grid-template-rows: 1fr 1fr;
-    column-gap: clamp(26px, 5vw, 80px);
-  }
-
-  .hero h1 {
-    align-self: end;
-    max-width: 11ch;
-    font-size: clamp(56px, 6.4vw, 105px);
-  }
-
-  .hero-meta {
-    align-self: start;
-  }
-
   .hero-photo {
-    height: clamp(405px, 41vw, 610px);
+    height: clamp(345px, 36vw, 560px);
   }
 
   .hero-photo img {
-    object-position: 46% 73%;
-  }
-
-  [data-intro="photo"] .hero,
-  [data-intro="compact"] .hero {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto;
-  }
-
-  [data-intro="photo"] .hero-photo {
-    height: clamp(365px, 38vw, 575px);
-  }
-
-  [data-intro="photo"] .hero h1 {
-    max-width: none;
-    font-size: clamp(52px, 5.5vw, 88px);
-  }
-
-  [data-intro="compact"] .hero h1 {
-    max-width: none;
-    font-size: clamp(48px, 5vw, 78px);
-  }
-
-  [data-intro="compact"] .hero-photo {
-    height: clamp(310px, 34vw, 495px);
+    object-position: center 74%;
   }
 }
 
@@ -495,24 +413,40 @@ html {
   }
 
   .navigation-ready .menu-toggle {
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
-    min-height: 44px;
-    padding: 0 8px;
+    display: inline-grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    padding: 0;
     border: 0;
     background: transparent;
     color: var(--ink);
-    font: inherit;
-    font-size: 13px;
     cursor: pointer;
   }
 
   .menu-icon {
-    width: 15px;
-    height: 9px;
-    border-block: 1px solid currentColor;
+    position: relative;
+    width: 20px;
+    height: 2px;
+    border-radius: 1px;
+    background: currentColor;
   }
+
+  .menu-icon::before,
+  .menu-icon::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: currentColor;
+  }
+
+  .menu-icon::before { transform: translateY(-5px); }
+  .menu-icon::after { transform: translateY(5px); }
+  .menu-toggle[aria-expanded="true"] .menu-icon { background: transparent; }
+  .menu-toggle[aria-expanded="true"] .menu-icon::before { transform: rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] .menu-icon::after { transform: rotate(-45deg); }
 
   .navigation-ready .primary-nav {
     display: none;
@@ -543,16 +477,6 @@ html {
   .header .button.small span { font-size: 12px; }
   .closing { align-items: flex-start; flex-direction: column; }
   .site-footer { grid-template-columns: 1fr; }
-}
-
-@media (max-width: 370px) {
-  .navigation-ready .menu-toggle {
-    justify-content: center;
-    min-width: 44px;
-    padding: 0;
-    gap: 0;
-    font-size: 0;
-  }
 }
 
 .forecast-highlight {
