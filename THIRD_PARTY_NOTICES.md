@@ -18,4 +18,4 @@ Weather forecasts are provided by MET Norway Locationforecast 2.0 under CC BY 4.
 - `durban-market.webp`: Bgabel, CC BY-SA 3.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:ZA-Durban-vict-str-market.jpg). Resized and converted to WebP.
 - `bunny-chow.webp`: Djreddy1985, CC BY-SA 4.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Durban%27s_Famous_Mutton_Bunny_Chow.jpg). Resized and converted to WebP.
 
-- `coastal-restaurant.webp`: Fabio Achilli, CC BY 2.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Restaurant_Terrace,_Anda_Beach_Hotel,_Bira_Beach,_Sulawesi_(14991063347).jpg). Restaurant terrace at Anda Beach Hotel, used as illustrative coastal dining imagery. Resized and converted to WebP.
+- `ballito-lifestyle-the-market.webp`: The Market dining area. [Ballito Lifestyle Centre](https://www.ballitolifestylecentre.co.za/store-directory/food/the-market/) · [Original photo](https://www.ballitolifestylecentre.co.za/wp-content/uploads/2024/12/2-THE-MARKET-v3.jpg), posted December 2024. Resized and converted to WebP.
