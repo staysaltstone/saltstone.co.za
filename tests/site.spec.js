@@ -141,3 +141,20 @@ test('mobile navigation opens by keyboard and closes with Escape', async ({ page
   await menu.click();
   await expect(nav.getByRole('link', { name: 'Where to eat' })).toHaveAttribute('aria-current', 'page');
 });
+
+test('booking and gallery arrows render with web fonts blocked', async ({ page }) => {
+  await page.route(/\.(?:woff2?|ttf)(?:\?|$)/, route => route.abort());
+  await page.goto('http://127.0.0.1:3000');
+
+  const booking = page.getByRole('link', { name: 'Book on Airbnb', exact: true });
+  const bookingArrow = booking.locator('.site-arrow');
+  const galleryArrow = page.locator('.gallery-photo').first().locator('.site-arrow');
+  for (const arrow of [bookingArrow, galleryArrow]) {
+    await expect(arrow).toBeVisible();
+    await expect(arrow).toHaveText('');
+    expect(await arrow.evaluate(icon => getComputedStyle(icon, '::before').borderTopStyle)).toBe('solid');
+  }
+  const before = await bookingArrow.boundingBox();
+  await page.reload();
+  expect(await bookingArrow.boundingBox()).toEqual(before);
+});

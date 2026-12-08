@@ -76,7 +76,7 @@ function setupAreaMap() {
     const select = () => {
       buttons.querySelectorAll('button').forEach(item => item.setAttribute('aria-pressed', String(item === button)));
       directions.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
-      directions.textContent = 'Directions to ' + name + ' ↗';
+      directions.querySelector('#place-directions-label').textContent = 'Directions to ' + name;
       status.textContent = 'Showing the approximate area for ' + name + '.';
     };
     marker.on('click', select);
