@@ -19,7 +19,7 @@ Vite listens on port 3000. `npm run build` produces the static site in `dist/`, 
 
 ## Content
 
-Edit `index.html` for copy, amenities, and booking links. Styles are in `src/style.css`, mobile navigation in `src/main.js`.
+Edit `index.html` for homepage copy, amenities, and the three gallery previews. The full villa gallery is at `gallery.html`. Styles are in `src/style.css`, mobile navigation in `src/main.js`.
 
 Villa photography was supplied by the owner in Saltstone Pics PT1.zip. Responsive WebP copies are in public/images/. Original full-resolution files are preserved outside the checkout at /workspace/saltstone-originals/pt1 and are not committed. Five-star rating and villa specifications were supplied by the owner. No guest reviews or official grading-body affiliation are claimed.
 

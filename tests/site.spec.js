@@ -20,6 +20,10 @@ for (const width of [390, 768, 1440]) {
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     for (const image of await page.locator('main img').all()) { await image.scrollIntoViewIfNeeded(); await expect.poll(() => image.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true); }
+    await expect(page.locator('.gallery-preview-grid img')).toHaveCount(3);
+    await expect(page.locator('#gallery-space')).toHaveCount(0);
+    await page.getByRole('link', { name: 'View the full gallery' }).click();
+    await expect(page).toHaveURL(/gallery\.html$/);
     await page.locator('.gallery-photo').first().click();
     await expect(page.locator('#photo-viewer')).toBeVisible();
     await expect(page.locator('#photo-caption')).toHaveText('The pool courtyard');
@@ -34,7 +38,7 @@ for (const width of [390, 768, 1440]) {
 }
 
 test('photo viewer browses the selected space and restores focus', async ({ page }) => {
-  await page.goto('http://127.0.0.1:3000');
+  await page.goto('http://127.0.0.1:3000/gallery.html');
   await page.getByLabel('Browse by space').selectOption('bedrooms');
   const firstTile = page.locator('.gallery-photo').first();
   await firstTile.click();
@@ -49,7 +53,7 @@ test('photo viewer browses the selected space and restores focus', async ({ page
 });
 
 test('gallery filters by room and loads more photos', async ({ page }) => {
- await page.goto('http://127.0.0.1:3000');
+ await page.goto('http://127.0.0.1:3000/gallery.html');
  await expect(page.locator('.gallery-photo')).toHaveCount(12);
  await page.getByRole('button',{name:'Show more photos'}).click();
  await expect(page.locator('.gallery-photo')).toHaveCount(24);
@@ -159,7 +163,7 @@ test('mobile navigation opens by keyboard and closes with Escape', async ({ page
 
 test('booking and gallery arrows render with web fonts blocked', async ({ page }) => {
   await page.route(/\.(?:woff2?|ttf)(?:\?|$)/, route => route.abort());
-  await page.goto('http://127.0.0.1:3000');
+  await page.goto('http://127.0.0.1:3000/gallery.html');
 
   const booking = page.getByRole('link', { name: 'Book on Airbnb', exact: true });
   const bookingArrow = booking.locator('.site-arrow');

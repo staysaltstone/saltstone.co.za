@@ -583,21 +583,6 @@ html {
   margin: 0 0 18px;
 }
 
-.amenity-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 0 22px;
-  list-style: none;
-  margin: 0 0 16px;
-  padding: 0;
-}
-
-.amenity-list li {
-  border-top: 1px solid var(--line);
-  padding: 11px 0;
-  font-size: 14px;
-}
-
 .gallery-toolbar {
   display: flex;
   align-items: end;
@@ -780,4 +765,106 @@ html {
   .gallery-photo-caption { font-size: 12px; }
   #photo-viewer { padding: 8px 12px; }
   .photo-stage { height: auto; aspect-ratio: 4 / 3; max-height: 58dvh; }
+}
+
+/* Amenities describe the villa; their rounded labels are static list items. */
+.amenity-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+}
+
+.amenity-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border: 1px solid #c8d1c3;
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.amenity-list svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  color: var(--sea);
+}
+
+.gallery-preview-heading {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  margin-bottom: 22px;
+}
+
+.gallery-preview-heading h2,
+.gallery-preview-heading .text-link {
+  margin: 0;
+}
+
+.gallery-preview-heading .text-link {
+  gap: 10px;
+}
+
+.gallery-preview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: 14px;
+}
+
+.gallery-preview-grid figure {
+  position: relative;
+  margin: 0;
+}
+
+.gallery-preview-grid figure:first-child {
+  grid-row: span 2;
+}
+
+.gallery-preview-grid img {
+  height: clamp(130px, 16vw, 255px);
+}
+
+.gallery-preview-grid figure:first-child img {
+  height: 100%;
+}
+
+.gallery-preview-grid figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 24px 12px 10px;
+  background: linear-gradient(transparent, #142c30bf);
+  color: white;
+  font-size: 12px;
+}
+
+.gallery .body-copy {
+  max-width: 600px;
+}
+
+@media (max-width: 700px) {
+  .gallery-preview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .gallery-preview-grid figure:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .gallery-preview-grid figure:first-child img {
+    height: clamp(190px, 57vw, 325px);
+  }
+
+  .gallery-preview-grid figcaption {
+    font-size: 11px;
+  }
 }

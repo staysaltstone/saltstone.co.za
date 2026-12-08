@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-ZA"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#dce9ef"><meta name="description" content="Browse photos of Saltstone’s bedrooms, pool, terraces and living spaces in Ballito."><title>Villa gallery — Saltstone</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/src/style.css"></head>
+<body id="top">
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="header">
+  <a class="wordmark" href="/" aria-label="Saltstone home">saltstone<span>BEACH VILLA · BALLITO</span></a>
+  <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="/#villa">The villa</a>
+      <a href="/gallery.html" aria-current="page">Gallery</a>
+      <a href="/things-to-do.html">Things to do</a>
+      <a href="/restaurants.html">Where to eat</a>
+      <a href="/explore.html">Map &amp; weather</a>
+      <a href="/guests.html">Guest guide</a>
+  </nav>
+  <a class="button small" href="https://www.airbnb.co.za/rooms/1835762219959618978?unique_share_id=00f0029e-8910-42f8-b626-20d0e5d6ea14&amp;viralityEntryPoint=1&amp;s=76">Book on Airbnb <span class="site-arrow site-arrow--external" aria-hidden="true"></span></a>
+  <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav"><span class="menu-icon" aria-hidden="true"></span></button>
+</header>
+<main id="main-content" tabindex="-1">
+<section class="gallery section" id="gallery" aria-labelledby="gallery-title">
+  <h1 id="gallery-title">Villa <em>gallery.</em></h1>
+  <p class="body-copy">Explore the bedrooms, living spaces and outdoor areas at Saltstone.</p>
+  <div class="gallery-toolbar">
+    <div class="gallery-field">
+      <label for="gallery-space">Browse by space</label>
+      <select id="gallery-space" aria-controls="villa-gallery"></select>
+    </div>
+    <div class="gallery-field" id="gallery-room-field" hidden>
+      <label for="gallery-room">Room</label>
+      <select id="gallery-room" aria-controls="villa-gallery"></select>
+    </div>
+    <p class="gallery-count" role="status"></p>
+  </div>
+  <div class="gallery-grid" id="villa-gallery"></div>
+  <button class="gallery-more text-link" type="button">Show more photos <span class="site-arrow site-arrow--down" aria-hidden="true"></span></button>
+</section>
+</main><footer class="site-footer">
+  <div class="footer-brand">
+    <a class="wordmark" href="/">saltstone<span>BEACH VILLA · BALLITO</span></a>
+    <p>Zimbali Beach Estate · Ballito</p><p><a href="/photo-credits.html">Photo credits</a></p>
+  </div>
+  <nav class="footer-nav" aria-label="Footer navigation">
+    <div><h2>Saltstone</h2><a href="/#villa">Villa overview</a><a href="/gallery.html">Photo gallery</a><a href="/guests.html">Guest guide</a></div>
+    <div><h2>Explore Ballito</h2><a href="/things-to-do.html">Things to do</a><a href="/restaurants.html">Where to eat</a><a href="/explore.html">Map, tides &amp; weather</a></div>
+  </nav>
+  <div class="footer-bottom"><span>© <span id="year"></span> Saltstone Beach Villa</span><a href="#top">Back to top <span class="site-arrow site-arrow--up" aria-hidden="true"></span></a></div>
+</footer>
+<dialog id="photo-viewer" aria-label="Villa photo viewer">
+  <div class="photo-viewer-top">
+    <p id="photo-caption" aria-live="polite"></p>
+    <button class="photo-close" type="button" aria-label="Close photo" autofocus>×</button>
+  </div>
+  <div class="photo-stage"><img alt=""></div>
+  <div class="photo-viewer-controls">
+    <button class="photo-previous" type="button" aria-label="Previous photo"><span class="site-arrow site-arrow--left" aria-hidden="true"></span>Previous</button>
+    <p id="photo-position"></p>
+    <button class="photo-next" type="button" aria-label="Next photo">Next<span class="site-arrow" aria-hidden="true"></span></button>
+  </div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/gallery.js"></script>
+</body></html>

@@ -26,6 +26,7 @@ export default defineConfig({
     rollupOptions: {
       input: {
         home: resolve('index.html'),
+        gallery: resolve('gallery.html'),
         explore: resolve('explore.html'),
         guests: resolve('guests.html'),
         activities: resolve('things-to-do.html'),
