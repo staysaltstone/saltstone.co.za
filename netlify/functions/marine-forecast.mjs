@@ -37,7 +37,10 @@ export async function getMarineForecast(request, { allowFreeTestApi = false } = 
 }
 
 export default function handler(request) {
-  const allowFreeTestApi = ['preview', 'development'].includes(process.env.VERCEL_ENV)
+  // Saltstone uses main as its development deployment, even when Vercel labels it Production.
+  const isMainTestDeployment = process.env.VERCEL_GIT_COMMIT_REF === 'main';
+  const allowFreeTestApi = isMainTestDeployment
+    || ['preview', 'development'].includes(process.env.VERCEL_ENV)
     || ['deploy-preview', 'dev'].includes(process.env.CONTEXT);
   return getMarineForecast(request, { allowFreeTestApi });
 }
