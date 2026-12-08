@@ -1,11 +1,11 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
-import marineForecast from './netlify/functions/marine-forecast.mjs';
+import { getMarineForecast } from './netlify/functions/marine-forecast.mjs';
 import weatherForecast from './netlify/functions/weather-forecast.mjs';
 
 function registerForecasts(server) {
   for (const [path, handler] of Object.entries({
-    '/api/marine-forecast': marineForecast,
+    '/api/marine-forecast': request => getMarineForecast(request, { allowFreeTestApi: true }),
     '/api/weather-forecast': weatherForecast,
   })) {
     server.middlewares.use(path, async (request, response) => {
