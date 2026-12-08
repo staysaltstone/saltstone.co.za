@@ -15,7 +15,5 @@ Weather forecasts are provided by MET Norway Locationforecast 2.0 under CC BY 4.
 - `salt-rock-hotel-coast.webp`: Borisrc, CC BY 3.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Salt_Rock_Hotel_Beach.jpg). Resized and converted to WebP.
 - `umhlanga.webp`: Sherwin, CC BY-SA 4.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Umhlanga_beach_and_lighthouse,_Umhlanga,_KZN,_South_Africa.jpg). Resized and converted to WebP.
 - `ushaka.webp`: Chris Eason, CC BY 2.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:UShaka_Marine_World_Aquarium.jpg). Resized and converted to WebP.
-- `durban-market.webp`: Bgabel, CC BY-SA 3.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:ZA-Durban-vict-str-market.jpg). Resized and converted to WebP.
-- `bunny-chow.webp`: Djreddy1985, CC BY-SA 4.0. [Wikimedia Commons source](https://commons.wikimedia.org/wiki/File:Durban%27s_Famous_Mutton_Bunny_Chow.jpg). Resized and converted to WebP.
 
 - `ballito-lifestyle-the-market.webp`: The Market dining area. [Ballito Lifestyle Centre](https://www.ballitolifestylecentre.co.za/store-directory/food/the-market/) · [Original photo](https://www.ballitolifestylecentre.co.za/wp-content/uploads/2024/12/2-THE-MARKET-v3.jpg), posted December 2024. Resized and converted to WebP.
