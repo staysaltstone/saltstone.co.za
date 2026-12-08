@@ -26,8 +26,35 @@
       fetchpriority="high" width="2000" height="1333">
   </div>
 </section>
-<section class="intro section" id="villa"><div class="intro-grid"><h2>The <em>villa.</em></h2><div><p class="body-copy">Saltstone sleeps up to 10 guests across five bedrooms. Spend the day by the pool, take in the ocean from the terrace or get everyone together for a meal at the villa.</p></div></div><div class="villa-stats" aria-label="Villa capacity"><div><strong>10</strong><span>GUESTS MAXIMUM</span></div><div><strong>5</strong><span>BEDROOMS</span></div><div><strong>5½</strong><span>BATHROOMS</span></div><div><strong class="stars" aria-label="Five star rating">★★★★★</strong><span>A FIVE-STAR STAY</span></div></div><div class="amenities"><p class="eyebrow">VILLA AMENITIES</p><div class="amenity-list"><span>Kitchen</span><span>Games room</span><span>Lounge</span><span>Balconies</span><span>Swimming pool</span><span>Air conditioning</span><span>Parking</span></div><p class="cleaning-note">Daily cleaning is included on weekdays. Weekend cleaning is charged separately.</p></div></section>
-<section class="gallery section" id="gallery" aria-labelledby="gallery-title"><div class="gallery-heading"><div><h2 id="gallery-title">Villa <em>gallery.</em></h2></div><p>Browse photos by room or outdoor space.</p></div><div class="gallery-filters" aria-label="Filter villa photos"></div><p class="gallery-count" role="status"></p><div class="gallery-grid" id="villa-gallery"></div><button class="button gallery-more" type="button">Show more photos <span class="site-arrow site-arrow--down" aria-hidden="true"></span></button></section>
+<section class="intro section" id="villa"><div class="intro-grid"><h2>The <em>villa.</em></h2><div><p class="body-copy">Saltstone sleeps up to 10 guests across five bedrooms. Spend the day by the pool, take in the ocean from the terrace or get everyone together for a meal at the villa.</p></div></div><div class="villa-stats" aria-label="Villa capacity"><div><strong>10</strong><span>GUESTS MAXIMUM</span></div><div><strong>5</strong><span>BEDROOMS</span></div><div><strong>5½</strong><span>BATHROOMS</span></div><div><strong class="stars" aria-label="Five star rating">★★★★★</strong><span>A FIVE-STAR STAY</span></div></div><div class="amenities">
+  <h3>Villa amenities</h3>
+  <ul class="amenity-list">
+    <li>Swimming pool</li>
+    <li>Balconies</li>
+    <li>Kitchen</li>
+    <li>Lounge</li>
+    <li>Games room</li>
+    <li>Air conditioning</li>
+    <li>Parking</li>
+  </ul>
+  <p class="cleaning-note">Daily cleaning is included on weekdays. Weekend cleaning is charged separately.</p>
+</div></section>
+<section class="gallery section" id="gallery" aria-labelledby="gallery-title">
+  <h2 id="gallery-title">Villa <em>gallery.</em></h2>
+  <div class="gallery-toolbar">
+    <div class="gallery-field">
+      <label for="gallery-space">Browse by space</label>
+      <select id="gallery-space" aria-controls="villa-gallery"></select>
+    </div>
+    <div class="gallery-field" id="gallery-room-field" hidden>
+      <label for="gallery-room">Room</label>
+      <select id="gallery-room" aria-controls="villa-gallery"></select>
+    </div>
+    <p class="gallery-count" role="status"></p>
+  </div>
+  <div class="gallery-grid" id="villa-gallery"></div>
+  <button class="gallery-more text-link" type="button">Show more photos <span class="site-arrow site-arrow--down" aria-hidden="true"></span></button>
+</section>
 <section class="stay-guide section" id="rhythm" aria-labelledby="stay-guide-title">
   <h2 id="stay-guide-title">Make the most of <em>your stay.</em></h2>
   <div class="stay-guide-grid">
@@ -42,7 +69,7 @@
     </article>
     <article class="stay-guide-card">
       <a href="/restaurants.html">
-        <img src="/images/local/salt-rock-hotel-coast.webp" alt="The coastline in front of Salt Rock Hotel" loading="lazy" decoding="async">
+        <img class="dining-card-photo" src="/images/local/bunny-chow.webp" alt="Durban-style mutton bunny chow served on a plate" width="850" height="850" loading="lazy" decoding="async">
         <div class="stay-guide-copy">
           <h3>Where to eat</h3>
           <p>Find a spot for lunch on the coast or book a table for dinner in Ballito.</p>
@@ -66,4 +93,18 @@
   </nav>
   <div class="footer-bottom"><span>© <span id="year"></span> Saltstone Beach Villa</span><a href="#top">Back to top <span class="site-arrow site-arrow--up" aria-hidden="true"></span></a></div>
 </footer>
-<dialog id="photo-viewer" aria-label="Villa photo viewer"><button class="photo-close" aria-label="Close photo">×</button><img alt=""><p id="photo-caption"></p></dialog><script type="module" src="/src/main.js"></script></body></html>
+<dialog id="photo-viewer" aria-label="Villa photo viewer">
+  <div class="photo-viewer-top">
+    <p id="photo-caption" aria-live="polite"></p>
+    <button class="photo-close" type="button" aria-label="Close photo" autofocus>×</button>
+  </div>
+  <div class="photo-stage"><img alt=""></div>
+  <div class="photo-viewer-controls">
+    <button class="photo-previous" type="button" aria-label="Previous photo"><span class="site-arrow site-arrow--left" aria-hidden="true"></span>Previous</button>
+    <p id="photo-position"></p>
+    <button class="photo-next" type="button" aria-label="Next photo">Next<span class="site-arrow" aria-hidden="true"></span></button>
+  </div>
+</dialog>
+<script type="module" src="/src/main.js"></script>
+<script type="module" src="/src/gallery.js"></script>
+</body></html>

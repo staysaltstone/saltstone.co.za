@@ -33,13 +33,28 @@ for (const width of [390, 768, 1440]) {
   });
 }
 
+test('photo viewer browses the selected space and restores focus', async ({ page }) => {
+  await page.goto('http://127.0.0.1:3000');
+  await page.getByLabel('Browse by space').selectOption('bedrooms');
+  const firstTile = page.locator('.gallery-photo').first();
+  await firstTile.click();
+  await expect(page.locator('#photo-position')).toHaveText(/^1 \/ /);
+  await page.getByRole('button', { name: 'Next photo' }).click();
+  await expect(page.locator('#photo-position')).toHaveText(/^2 \/ /);
+  await expect(page.locator('#photo-viewer img')).toHaveAttribute('src', /bedroom-02/);
+  await page.keyboard.press('ArrowLeft');
+  await expect(page.locator('#photo-position')).toHaveText(/^1 \/ /);
+  await page.keyboard.press('Escape');
+  await expect(firstTile).toBeFocused();
+});
+
 test('gallery filters by room and loads more photos', async ({ page }) => {
  await page.goto('http://127.0.0.1:3000');
  await expect(page.locator('.gallery-photo')).toHaveCount(12);
  await page.getByRole('button',{name:'Show more photos'}).click();
  await expect(page.locator('.gallery-photo')).toHaveCount(24);
- await page.getByRole('button',{name:'Bedrooms',exact:true}).click();
- await page.getByRole('button',{name:'Bedroom 4',exact:true}).click();
+ await page.getByLabel('Browse by space').selectOption('bedrooms');
+ await page.getByLabel('Room', { exact:true }).selectOption({ label:'Bedroom 4' });
  await expect(page.locator('.gallery-photo')).toHaveCount(1);
  await expect(page.locator('.gallery-grid')).toContainText('Bedroom 4 · Twin beds and balcony');
  await page.locator('.gallery-photo').click();
