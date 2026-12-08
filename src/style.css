@@ -495,3 +495,47 @@ html {
     font-size: 0;
   }
 }
+
+.forecast-highlight {
+  max-width: 52rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: clamp(20px, 4vw, 38px);
+}
+
+.forecast-highlight h3 {
+  margin: 0 0 14px;
+  font-size: clamp(21px, 3vw, 31px);
+}
+
+.forecast-highlight p {
+  line-height: 1.65;
+  margin: 0 0 12px;
+}
+
+.forecast-highlight p:last-child {
+  margin-bottom: 0;
+}
+
+.forecast-highlight a,
+.footer-brand a[href="/photo-credits.html"] {
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+
+.forecast-details {
+  margin-top: 24px;
+}
+
+.area-pin {
+  box-sizing: border-box;
+  border: 3px solid white;
+  border-radius: 50%;
+  background: #234b43;
+  box-shadow: 0 1px 6px #0006;
+}
+
+.place-buttons button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}

@@ -64,20 +64,23 @@ test('map, house rules and unavailable forecast are honest', async ({page})=>{
  await page.route('**/api/marine-forecast',r=>r.fulfill({status:503,body:'{}'}));
  await page.goto('http://127.0.0.1:3000/explore.html');
  await expect(page.locator('#interactive-map')).toBeVisible();
- await page.getByRole('button',{name:'Zimbali estate area',exact:true}).click();
+ await page.locator('.place-buttons').getByRole('button',{name:'Zimbali estate area',exact:true}).click();
  await expect(page.locator('#map-status')).toContainText('approximate area');
  await expect(page.locator('#tide-status')).toContainText('unavailable');
  await expect(page.locator('#tide-table')).toBeEmpty();
 });
 test('forecast day selection and stale refresh state',async({page})=>{
  let count=0;
+ await page.clock.setFixedTime(new Date('2026-12-08T07:00:00Z'));
  await page.route('**/api/marine-forecast',r=>{
   count++;
   if(count>1)return r.fulfill({status:502,body:'{}'});
-  return r.fulfill({json:{hourly_units:{sea_level_height_msl:'m'},hourly:{time:['2026-12-08T00:00','2026-12-08T01:00','2026-12-09T00:00'],sea_level_height_msl:[0.3,0.6,0.8]}}});
+  return r.fulfill({json:{hourly_units:{sea_level_height_msl:'m'},hourly:{time:['2026-12-08T00:00','2026-12-08T01:00','2026-12-08T02:00','2026-12-09T00:00'],sea_level_height_msl:[0.3,0.6,0.4,0.8]}}});
  });
  await page.goto('http://127.0.0.1:3000/explore.html');
  await expect(page.locator('#tide-status')).toContainText('Live forecast fetched');
+ await expect(page.locator('#tide-today')).toContainText('High around 01:00');
+ await page.getByText('See the tide forecast by day').click();
  await page.locator('#forecast-day').selectOption('2026-12-09');
  await page.locator('#tide-table summary').click();
  await expect(page.locator('#tide-table')).toContainText('0.80 m');
@@ -87,6 +90,7 @@ test('forecast day selection and stale refresh state',async({page})=>{
 
 test('weather handles a seven-day forecast and a failed refresh', async ({ page }) => {
   let fail = false;
+  await page.clock.setFixedTime(new Date('2026-12-08T07:00:00Z'));
   await page.route('**/api/weather-forecast', route => fail
     ? route.fulfill({ status: 502 })
     : route.fulfill({ json: {
@@ -99,6 +103,8 @@ test('weather handles a seven-day forecast and a failed refresh', async ({ page 
   await expect(page.locator('.weather-days article')).toHaveCount(7);
   await expect(page.locator('.weather-days article').first()).toContainText('Wind up to 18 km/h');
   await expect(page.locator('.weather-days article').first()).toContainText('Rain forecast');
+ await expect(page.locator('#weather-headline')).toContainText('Rain expected');
+ await expect(page.locator('#weather-recommendation').getByRole('link')).toHaveAttribute('href', '/restaurants.html#the-market');
   fail = true;
   await page.getByRole('button', { name: 'Refresh weather' }).click();
   await expect(page.locator('#weather-status')).toContainText('Weather refresh failed');
