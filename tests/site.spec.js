@@ -6,12 +6,12 @@ for (const width of [390, 768, 1440]) {
     await page.goto('http://127.0.0.1:3000');
     await expect(page.locator('h1')).toContainText('seaside');
     await expect(page.locator('a.button')).toHaveCount(2);
-    for (const link of await page.locator('a.button').all()) await expect(link).toHaveAttribute('href','https://stay.saltstone.co.za');
+    for (const link of await page.locator('a.button').all()) await expect(link).toHaveAttribute('href','https://www.airbnb.co.za/rooms/1835762219959618978?unique_share_id=00f0029e-8910-42f8-b626-20d0e5d6ea14&viralityEntryPoint=1&s=76');
     await expect(page.locator('.villa-stats')).toContainText('12');
     await expect(page.locator('.villa-stats')).toContainText('6½');
     await expect(page.locator('.amenities')).toContainText('Weekend cleaning is charged separately');
     await page.getByText('How can I book a stay?').click();
-    await expect(page.locator('details[open]')).toContainText('stay.saltstone.co.za');
+    await expect(page.locator('details[open]')).toContainText('Airbnb');
     if (width === 390) {
       await page.getByRole('button', { name: 'Open menu' }).click();
       await page.getByRole('navigation').getByRole('link', { name: 'The villa', exact: true }).click();
@@ -21,7 +21,7 @@ for (const width of [390, 768, 1440]) {
     for (const image of await page.locator('main img').all()) { await image.scrollIntoViewIfNeeded(); await expect.poll(() => image.evaluate(i => i.complete && i.naturalWidth > 0)).toBe(true); }
     await page.locator('.gallery-photo').first().click();
     await expect(page.locator('#photo-viewer')).toBeVisible();
-    await expect(page.locator('#photo-caption')).toHaveText('Pool courtyard wide');
+    await expect(page.locator('#photo-caption')).toHaveText('The pool courtyard');
     await page.keyboard.press('Escape');
     await expect(page.locator('#photo-viewer')).not.toBeVisible();
     expect(errors).toEqual([]);
@@ -40,7 +40,7 @@ test('gallery filters by room and loads more photos', async ({ page }) => {
  await page.getByRole('button',{name:'Bedrooms',exact:true}).click();
  await page.getByRole('button',{name:'Bedroom 4',exact:true}).click();
  await expect(page.locator('.gallery-photo')).toHaveCount(1);
- await expect(page.locator('.gallery-grid')).toContainText('Bedroom 04 two beds and balcony');
+ await expect(page.locator('.gallery-grid')).toContainText('Bedroom 4 · Twin beds and balcony');
  await page.locator('.gallery-photo').click();
  await expect(page.locator('#photo-viewer img')).toHaveAttribute('src',/bedrooms\/04/);
  await page.getByRole('button',{name:'Close photo',exact:true}).click();
@@ -82,4 +82,33 @@ test('forecast day selection and stale refresh state',async({page})=>{
  await expect(page.locator('#tide-table')).toContainText('0.80 m');
  await page.locator('#refresh-tides').click();
  await expect(page.locator('#tide-status')).toContainText('may be out of date');
+});
+
+test('weather handles a seven-day forecast and a failed refresh', async ({ page }) => {
+  let fail = false;
+  await page.route('**/api/weather-forecast', route => fail
+    ? route.fulfill({ status: 502 })
+    : route.fulfill({ json: {
+        periods: Array.from({ length: 7 }, (_, index) => ({
+          time: new Date(Date.UTC(2026, 11, 8 + index, 12)).toISOString(),
+          temperature: 25, wind: 5, rain: 1,
+        })),
+      } }));
+  await page.goto('http://127.0.0.1:3000/explore.html');
+  await expect(page.locator('.weather-days article')).toHaveCount(7);
+  await expect(page.locator('.weather-days article').first()).toContainText('Wind up to 18 km/h');
+  await expect(page.locator('.weather-days article').first()).toContainText('Rain forecast');
+  fail = true;
+  await page.getByRole('button', { name: 'Refresh weather' }).click();
+  await expect(page.locator('#weather-status')).toContainText('Weather refresh failed');
+  await expect(page.locator('.weather-days article')).toHaveCount(7);
+});
+
+test('house directions use the supplied address', async ({ page }) => {
+  await page.goto('http://127.0.0.1:3000/explore.html');
+  const directions = await page.getByRole('link', { name: 'Directions to Saltstone' }).getAttribute('href');
+  expect(new URL(directions).searchParams.get('destination')).toContain('12 Weavers Pond, Zimbali Beach Estate');
+  await page.route('https://maps.google.com/**', route => route.fulfill({ body: 'Google Maps' }));
+  await page.getByText('Show the house on Google Maps').click();
+  await expect(page.locator('.house-map iframe')).toHaveAttribute('src', /12%20Weavers%20Pond/);
 });

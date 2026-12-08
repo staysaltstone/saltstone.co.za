@@ -16,11 +16,11 @@ if (gallery) {
     filters.replaceChildren(...groups.map(([key,label]) => { const b=document.createElement('button'); b.type='button'; b.textContent=label; b.setAttribute('aria-pressed',String(active===key)); b.onclick=()=>{active=key;room='';visible=12;render();};return b; }));
     roomFilters.replaceChildren();
     if (['bedrooms','bathrooms'].includes(active)) {
-      const rooms=[...new Set(photos.filter(p=>p.category.startsWith(active+'/')).map(p=>p.category.split('/')[1]))];
+      const rooms=[...new Set(photos.filter(p=>p.category.startsWith(active+'/')).map(p=>p.category.split('/')[1]))].sort();
       for (const id of ['',...rooms]) { const b=document.createElement('button');b.type='button';b.textContent=id?`${active==='bedrooms'?'Bedroom':'Bathroom'} ${Number(id)}`:'All rooms';b.setAttribute('aria-pressed',String(room===id));b.onclick=()=>{room=id;visible=12;render();};roomFilters.append(b); }
     }
     const selected=photos.filter(p=>active==='all'||(p.category.split('/')[0]===active&&(!room||p.category.endsWith('/'+room))));
-    gallery.replaceChildren(...selected.slice(0,visible).map(p=>{const figure=document.createElement('figure');const button=document.createElement('button');button.type='button';button.className='gallery-photo';button.dataset.photo=p.src;button.dataset.caption=p.alt;button.setAttribute('aria-label','Enlarge photo: '+p.alt);const img=new Image();img.src=p.thumb;img.alt=p.alt;img.loading='lazy';img.width=p.width;img.height=p.height;button.append(img);const icon=document.createElement('span');icon.textContent='↗';icon.setAttribute('aria-hidden','true');button.append(icon);const caption=document.createElement('figcaption');caption.textContent=p.alt;figure.append(button,caption);return figure;}));
+    gallery.replaceChildren(...selected.slice(0,visible).map(p=>{const figure=document.createElement('figure');const button=document.createElement('button');button.type='button';button.className='gallery-photo';button.dataset.photo=p.src;button.dataset.caption=p.caption;button.setAttribute('aria-label','Enlarge photo: '+p.caption);const img=new Image();img.src=p.thumb;img.alt=p.alt;img.loading='lazy';img.addEventListener('error',()=>{if(img.getAttribute('src')===p.thumb)img.src=p.src;else{img.hidden=true;button.classList.add('photo-unavailable');button.setAttribute('aria-label',p.caption+' — photo unavailable');button.disabled=true;} });img.width=p.width;img.height=p.height;button.append(img);const icon=document.createElement('span');icon.textContent='↗';icon.setAttribute('aria-hidden','true');button.append(icon);const caption=document.createElement('figcaption');caption.textContent=p.caption;figure.append(button,caption);return figure;}));
     document.querySelector('.gallery-count').textContent=`Showing ${Math.min(visible,selected.length)} of ${selected.length} photos`;
     document.querySelector('.gallery-more').hidden=visible>=selected.length;
   }
@@ -30,6 +30,9 @@ const viewer = document.querySelector('#photo-viewer');
 if (viewer) {
  let opener;
  document.addEventListener('click', event => {const button=event.target.closest('[data-photo]');if(!button)return;opener=button;const img=viewer.querySelector('img');img.src=button.dataset.photo;img.alt=button.querySelector('img').alt;document.querySelector('#photo-caption').textContent=button.dataset.caption;viewer.showModal();});
+ const image=viewer.querySelector('img');
+ image.addEventListener('error',()=>{image.hidden=true;document.querySelector('#photo-caption').textContent='This photo could not be loaded.';});
+ image.addEventListener('load',()=>{image.hidden=false;});
  viewer.querySelector('.photo-close').onclick=()=>viewer.close();
  viewer.addEventListener('click',event=>{if(event.target===viewer)viewer.close();});
  viewer.addEventListener('close',()=>opener?.focus());
