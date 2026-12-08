@@ -7,8 +7,9 @@ for (const width of [390, 768, 1440]) {
     await expect(page.locator('h1')).toContainText('seaside');
     await expect(page.locator('a.button')).toHaveCount(2);
     for (const link of await page.locator('a.button').all()) await expect(link).toHaveAttribute('href','https://www.airbnb.co.za/rooms/1835762219959618978?unique_share_id=00f0029e-8910-42f8-b626-20d0e5d6ea14&viralityEntryPoint=1&s=76');
-    await expect(page.locator('.villa-stats')).toContainText('12');
-    await expect(page.locator('.villa-stats')).toContainText('6½');
+    await expect(page.locator('.villa-stats')).toContainText('10GUESTS MAXIMUM');
+    await expect(page.locator('.villa-stats')).toContainText('5½BATHROOMS');
+    await expect(page.locator('.villa-stats')).toContainText('5BEDROOMS');
     await expect(page.locator('.amenities')).toContainText('Weekend cleaning is charged separately');
     await page.getByText('How can I book a stay?').click();
     await expect(page.locator('details[open]')).toContainText('Airbnb');
