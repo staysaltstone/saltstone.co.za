@@ -33,4 +33,16 @@ The homepage starts with a representative selection of 12 images. Filters expose
 
 `guests.html` welcomes guests and links to `things-to-do.html` and `restaurants.html`. All four pages are included in the Vite production build. The guest page is publicly accessible with a noindex hint, not access-controlled: do not add Wi-Fi passwords, entry codes, or other private information.
 
-Owner input still needed: full house rules, arrival/departure times, official estate rules and internal map, guest contact, and personal recommendations. Estate/venue websites could not be accessed under the current environment network policy. Directory entries link to map/contact listings; current direct phone numbers, opening hours, and official details remain unverified. The embedded map provides area orientation only. Do not present generic guidance as official estate policy.
+Owner input still needed: any additional house rules, arrival/departure times, official estate rules and internal map, guest contact, and personal recommendations. Estate/venue websites could not be accessed under the current environment network policy. Directory entries link to map/contact listings; current direct phone numbers, opening hours, and official details remain unverified. The embedded map provides area orientation only. Do not present generic guidance as official estate policy.
+
+## Map, rules and live forecast
+
+`explore.html` has a bundled Leaflet/OpenStreetMap map, user-triggered Nominatim place searches, and seven-day hourly sea-level forecasts. The estate/beach markers are explicitly approximate areas; venue locations are searched on selection. The exact Saltstone address has not been supplied, so there is no invented house pin. OpenStreetMap services must be accessible from the visitor's browser. Contact-listing links remain available when map/search services fail.
+
+House rules now include the owner's strict indoor smoking/vaping ban, no pets, respect for the property, and general considerate-use guidance. Official estate rules and the internal estate map remain pending.
+
+Forecast deployment: `netlify.toml` provides an optional Netlify static build plus `/api/marine-forecast` server function. Configure a commercial Open-Meteo subscription key as `OPEN_METEO_API_KEY` in the hosting provider's secure environment settings. Never put it in a VITE_ variable, frontend code, or Git. Other hosting providers must implement the same endpoint or adapt the included server handler. Pure static hosting will show the honest unavailable state until the endpoint is configured. No external account or subscription was created.
+
+The server uses the customer Marine API, keeps its key server-side, limits queries to the Ballito coastal forecast, and caches responses for up to 30 minutes. The client refreshes every 30 minutes and on returning to an out-of-date tab. It exposes the fetch timestamp, seven-day selector, chart, and hourly table. Failed refreshes explicitly mark previously fetched data as potentially outdated. No fabricated or demo forecast is used in production.
+
+This is a sea-level model forecast relative to mean sea level, not a chart-datum high/low tide table. A regional Durban tide-forecast link is provided and labelled as a different location. Live provider connectivity could not be validated because the current environment blocks the marine API domain. Browser tests use intercepted fixtures to verify rendering and failures, not to claim real live data was retrieved.
