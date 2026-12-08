@@ -113,3 +113,25 @@ test('house directions use the supplied address', async ({ page }) => {
   await page.getByText('Show the house on Google Maps').click();
   await expect(page.locator('.house-map iframe')).toHaveAttribute('src', /12%20Weavers%20Pond/);
 });
+
+test('mobile navigation opens by keyboard and closes with Escape', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 650 });
+  await page.goto('http://127.0.0.1:3000');
+  const menu = page.getByRole('button', { name: 'Open menu' });
+  const nav = page.getByRole('navigation', { name: 'Main navigation' });
+  await expect(menu).toBeVisible();
+  await menu.focus();
+  await page.keyboard.press('Enter');
+  await expect(nav.getByRole('link')).toHaveCount(6);
+  await expect(nav.getByRole('link', { name: 'The villa' })).toBeFocused();
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeFocused();
+  await expect(nav).toBeHidden();
+  await menu.click();
+  await nav.getByRole('link', { name: 'Where to eat' }).click();
+  await expect(page).toHaveURL(/restaurants\.html$/);
+  await menu.click();
+  await expect(nav.getByRole('link', { name: 'Where to eat' })).toHaveAttribute('aria-current', 'page');
+});
